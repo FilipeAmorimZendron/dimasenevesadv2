@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIMAS & NEVES Advocacia</title>
+  <style>
+    :root {
+      --primary: #0b1f3a;
+      --secondary: #1e3a5f;
+      --light: #f4f6f9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* HEADER AJUSTADO */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 18px 20px; /* menor altura */
+      text-align: center;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-container img {
+      width: 140px; /* logo realmente maior */
+      height: auto;
+      display: block;
+    }
+
+    .logo-container h1 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .header-text {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .faq-item {
+      margin-bottom: 18px;
+    }
+
+    .faq-question {
+      font-weight: bold;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .faq-answer {
+      color: #444;
+      font-size: 14px;
+    }
+
+    .extra-faq {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .ver-mais {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 8px 14px;
+      border-radius: 6px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      resize: none;
+      height: 75px;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* POPUP */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .popup {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* FOOTER MELHOR ORGANIZADO */
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .footer-left img {
+      width: 70px;
+    }
+
+    .footer-right a img {
+      width: 35px;
+      transition: 0.2s;
+    }
+
+    .footer-right a img:hover {
+      transform: scale(1.15);
+    }
+
+    .footer-text {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo DIMAS & NEVES" />
+      <h1>DIMAS & NEVES Advocacia</h1>
+      <div class="header-text">
+        Direito Civil e Eleitoral • Salvador - BA<br>
+        Atendimento online e presencial
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Sobre o Escritório</h2>
+      <p>
+        O escritório DIMAS & NEVES Advocacia atua com excelência nas áreas de Direito Civil e Direito Eleitoral, oferecendo atendimento estratégico em Salvador e consultoria jurídica para todo o Brasil.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Dúvidas Frequentes</h2>
+
+      <!-- PRINCIPAIS -->
+      <div class="faq-item">
+        <div class="faq-question">Posso entrar com ação por danos morais sem testemunhas?</div>
+        <div class="faq-answer">Sim. Embora testemunhas fortaleçam o processo, provas documentais como conversas, áudios, prints e registros formais podem ser suficientes para embasar uma ação judicial.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Quanto tempo demora um processo civil?</div>
+        <div class="faq-answer">O prazo varia conforme a complexidade do caso, quantidade de provas e instância judicial. Demandas simples podem levar meses, enquanto processos mais complexos podem durar anos.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Posso pedir indenização por negativação indevida?</div>
+        <div class="faq-answer">Sim. A inclusão indevida em órgãos de proteção ao crédito pode gerar indenização por danos morais, além da retirada imediata do registro e eventuais reparações financeiras.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Comentários em redes sociais podem gerar processo?</div>
+        <div class="faq-answer">Sim. Publicações ofensivas, difamatórias ou que violem direitos de imagem podem resultar em responsabilidade civil e obrigação de indenizar.</div>
+      </div>
+
+      <!-- OCULTAS -->
+      <div class="extra-faq" id="extraFaq">
+
+        <div class="faq-item">
+          <div class="faq-question">Vocês atendem casos fora de Salvador?</div>
+          <div class="faq-answer">Sim. Atuamos em todo o Brasil por meio de atendimento online, com processos digitais e reuniões por videoconferência, garantindo agilidade e acessibilidade.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Como funciona a consulta jurídica inicial?</div>
+          <div class="faq-answer">Na consulta inicial realizamos uma análise detalhada do caso, apresentamos orientações jurídicas e indicamos as melhores estratégias possíveis para solução do problema.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Vocês atuam com Direito Eleitoral?</div>
+          <div class="faq-answer">Sim. Prestamos assessoria preventiva e contenciosa em Direito Eleitoral, incluindo orientação para candidatos, partidos e análise de propaganda eleitoral.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">É possível resolver um conflito sem entrar na Justiça?</div>
+          <div class="faq-answer">Em muitos casos, sim. Buscamos soluções extrajudiciais como acordos, notificações formais e mediações, reduzindo custos e tempo para o cliente.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Preciso comparecer presencialmente ao escritório?</div>
+          <div class="faq-answer">Não necessariamente. Grande parte dos atendimentos pode ser realizada de forma online, mantendo a mesma qualidade e segurança jurídica.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Quais documentos devo levar para iniciar um caso?</div>
+          <div class="faq-answer">Depende da situação. Em geral, recomendamos reunir documentos pessoais, contratos, comprovantes e qualquer registro relacionado ao ocorrido para uma análise mais precisa.</div>
+        </div>
+
+      </div>
+
+      <button class="ver-mais" onclick="toggleFaq()" id="btnFaq">Ver mais dúvidas</button>
+    </div>
+    </div>
+
+    <div class="card">
+      <h2>Envie sua dúvida</h2>
+      <textarea id="pergunta" maxlength="220" placeholder="Digite sua dúvida..."></textarea>
+      <button class="primary" onclick="enviarPergunta()">Enviar dúvida</button>
+    </div>
+
+  </div>
+
+  <div class="popup-overlay" id="popup">
+    <div class="popup">
+      <h3>Solicitação recebida</h3>
+      <p>
+        Sua dúvida foi encaminhada para análise jurídica preliminar. Em breve nossa equipe retornará com uma resposta inicial.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <img src="logo.png" alt="Logo" />
+        <div class="footer-text">
+          © 2026 DIMAS & NEVES Advocacia<br>
+          Salvador - BA • Atendimento online e presencial
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <a href="https://www.instagram.com/dimaseneves?igsh=MTgxbjVxZ2Vxcm96dQ==" target="_blank">
+          <img src="instagram.png" alt="Instagram" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq() {
+      const extra = document.getElementById('extraFaq');
+      const btn = document.getElementById('btnFaq');
+  
+      if (extra.style.display === 'block') {
+        extra.style.display = 'none';
+        btn.textContent = 'Ver mais dúvidas';
+      } else {
+        extra.style.display = 'block';
+        btn.textContent = 'Mostrar menos';
+      }
+    }
+  
+    let contadorPerguntas = 0;
+  
+    function enviarPergunta() {
+      const textarea = document.getElementById('pergunta');
+      const popup = document.getElementById('popup');
+  
+      const texto = textarea.value.trim();
+      if (!texto) {
+        alert('Digite sua dúvida antes de enviar.');
+        return;
+      }
+  
+      contadorPerguntas++;
+  
+      const titulo = popup.querySelector("h3");
+      const mensagem = popup.querySelector("p");
+  
+      if (contadorPerguntas < 3) {
+        titulo.textContent = "Solicitação enviada";
+        mensagem.textContent =
+          "Sua dúvida foi enviada para o centro jurídico e será analisada por nossa equipe. Em breve você receberá uma resposta inicial.";
+      } else {
+        titulo.textContent = "Limite atingido";
+        mensagem.textContent =
+          "Você atingiu o limite de dúvidas gratuitas. Para continuar enviando novas perguntas, será necessário o pagamento da taxa de R$19,90.";
+      }
+  
+      popup.style.display = "flex";
+      textarea.value = "";
+  
+      // fecha ao clicar fora
+      popup.onclick = () => (popup.style.display = "none");
+    }
+  </script>
+</body>
+</html>
